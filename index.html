@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Suivi mangas</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0d2019">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,64 +13,81 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2312141a'/><rect x='10' y='18' width='30' height='8' rx='3' fill='%236ee7b7'/><rect x='10' y='30' width='44' height='8' rx='3' fill='%236ee7b7'/><rect x='10' y='42' width='22' height='8' rx='3' fill='%232d5a4e'/></svg>">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-:root{--bg:#0f1115;--card:#171a21;--card2:#1d212a;--txt:#e8ecf3;--dim:#98a2b3;
---accent:#6ee7b7;--warn:#fbbf24;--bad:#f87171;--line:#252b36}
+:root{--felt1:#15382a;--felt2:#070d0b;--card:#171c25;--card2:#1d222c;--txt:#e8ecf3;--dim:#93a0b0;
+--accent:#6ee7b7;--warn:#fbbf24;--line:rgba(255,255,255,.07)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,
-BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:16px 14px 40px;
-max-width:820px;margin-left:auto;margin-right:auto}
-h1{font-size:1.35rem;margin:0 0 4px}
-.sub{color:var(--dim);font-size:.8rem;margin:0 0 14px}
-.summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
-background:linear-gradient(135deg,#1b2230,#151a22);border:1px solid var(--line);
-border-radius:14px;padding:14px 16px;margin-bottom:18px}
-.summary .big{font-size:1.05rem;font-weight:600}
+body{margin:0;color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+Helvetica,Arial,sans-serif;padding:14px 12px 30px;max-width:900px;margin-left:auto;margin-right:auto;
+min-height:100vh;background-color:var(--felt2);
+background-image:radial-gradient(115% 70% at 50% 0%,#15382a 0%,#0d2019 52%,#070d0b 100%),
+repeating-linear-gradient(45deg,rgba(255,255,255,.014) 0 2px,transparent 2px 5px)}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+margin-bottom:10px}
+h1{font-size:1.1rem;margin:0;letter-spacing:.01em}
+.toolbar{display:flex;gap:7px}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);
+font:650 .76rem/1 inherit;padding:9px 12px;border-radius:999px;text-decoration:none;display:inline-flex;
+gap:6px;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn:active{opacity:.7}
+.btn.tg{border-color:rgba(110,231,183,.4);color:var(--accent);background:rgba(110,231,183,.1)}
+.summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 16px}
+.summary .big{font-size:.92rem;font-weight:650}
 .summary .big.ok{color:var(--accent)}
 .summary .big.late{color:var(--warn)}
-.summary .check{color:var(--dim);font-size:.78rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-padding:14px 16px;margin-bottom:14px}
-.card .top{display:flex;gap:12px;align-items:flex-start}
-.card .meta{flex:1;min-width:0}
-.cover{width:70px;flex:0 0 70px;aspect-ratio:2/3;object-fit:cover;border-radius:9px;
-border:1px solid var(--line);background:var(--card2);display:block}
-.cover.ph{display:flex;align-items:center;justify-content:center;font-size:1.5rem;
-font-weight:700;color:var(--dim)}
-.card h2{font-size:1.05rem;margin:0 0 6px;display:flex;gap:10px;align-items:center;
-justify-content:space-between;flex-wrap:wrap}
-.name{font-weight:650}
-.badge{font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;
-white-space:nowrap}
-.badge.ok{background:rgba(110,231,183,.14);color:var(--accent);border:1px solid rgba(110,231,183,.35)}
-.badge.late{background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
-.nums{color:var(--dim);font-size:.85rem;margin:0 0 10px}
-.nums b{color:var(--txt);font-weight:600}
-.bar{height:9px;background:var(--card2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#6ee7b7);border-radius:999px}
-.bar>i.late{background:linear-gradient(90deg,#d97706,#fbbf24)}
-.link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--accent);
-text-decoration:none;font-size:.87rem;font-weight:600;border:1px solid rgba(110,231,183,.35);
-background:rgba(110,231,183,.08);padding:7px 12px;border-radius:10px}
-.link:active{opacity:.7}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chips a{display:inline-block;min-width:40px;text-align:center;text-decoration:none;
-color:#0f1115;background:var(--accent);font-weight:700;font-size:.82rem;
-padding:7px 9px;border-radius:9px;border:1px solid rgba(0,0,0,.15)}
-.chips a:active{opacity:.75}
-.chips .ell{color:var(--dim);font-weight:700;padding:7px 2px;font-size:.85rem}
-footer{color:var(--dim);font-size:.75rem;text-align:center;margin-top:22px;line-height:1.6}
+.summary .check{color:var(--dim);font-size:.73rem}
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}
+.card{position:relative;background:var(--card);border-radius:15px;padding:8px 8px 6px;
+box-shadow:0 14px 26px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.05);
+transform:rotate(var(--rot,0deg));transition:transform .18s ease}
+.card:nth-child(5n+1){--rot:-1.4deg}
+.card:nth-child(5n+2){--rot:1.1deg}
+.card:nth-child(5n+3){--rot:-.7deg}
+.card:nth-child(5n+4){--rot:1.5deg}
+.card:nth-child(5n+5){--rot:-1deg}
+.card:active{transform:rotate(0deg) scale(.985)}
+.shot{position:relative;display:block;text-decoration:none;border-radius:10px;overflow:hidden;
+background:var(--card2)}
+.shot img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.shot .ph{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;
+font-size:2rem;font-weight:800;color:var(--dim)}
+.shot .name{position:absolute;left:0;right:0;bottom:0;padding:28px 8px 7px;font-size:.88rem;
+font-weight:750;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95);line-height:1.15;
+background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.74) 72%)}
+.tag{position:absolute;top:6px;right:6px;font-size:.68rem;font-weight:800;padding:3px 7px;
+border-radius:999px;background:rgba(8,12,16,.82);border:1px solid rgba(255,255,255,.14);
+backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.tag.ok{color:var(--accent)}
+.tag.late{color:#111;background:var(--warn);border-color:rgba(0,0,0,.25)}
+.unread{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;align-items:center;height:27px;
+margin:8px 1px 1px;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent 100%);
+mask-image:linear-gradient(90deg,#000 78%,transparent 100%)}
+.unread a{flex:0 0 auto;min-width:32px;text-align:center;text-decoration:none;color:#0b1a14;
+background:var(--accent);font-weight:800;font-size:.76rem;padding:5px 7px;border-radius:8px;
+border:1px solid rgba(0,0,0,.25)}
+.unread a:active{opacity:.7}
+.unread.ok{color:var(--dim);font-size:.75rem;font-weight:600;margin:8px 1px 1px;
+-webkit-mask-image:none;mask-image:none}
+footer{color:var(--dim);font-size:.72rem;text-align:center;margin-top:24px;line-height:1.6}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
+<div class="topbar">
 <h1>📚 Suivi mangas</h1>
-<p class="sub">demonicscans.org · généré automatiquement</p>
+<div class="toolbar">
+<button class="btn" type="button"
+onclick="location.replace(location.pathname+'?v='+Date.now())">⟳ Actualiser</button>
+<a class="btn tg" href="https://t.me/Hermes_SyBOT?text=Actualise%20les%20mangas" target="_blank" rel="noopener">↗ Vérifier</a>
+</div>
+</div>
 <div class="summary">
 <span class="big late">1 chapitre en retard</span>
 <span class="check">Dernière vérification : sam. 26 déc. 2026 à 00:53</span>
 </div>
-<section class="card"><div class="top"><img class="cover" src="covers/eleceed.webp" alt="" loading="lazy"><div class="meta"><h2><span class="name">Eleceed</span><span class="badge ok">✔️ à jour</span></h2><p class="nums">Dernier : <b>432</b> · Lu : <b>432</b> · 100%</p><div class="bar"><i style="width:100%"></i></div><a class="link" href="https://demonicscans.org/chaptered.php?manga=9275&chapter=432" target="_blank" rel="noopener">Dernier chapitre · 432 ↗</a></div></div></section><section class="card"><div class="top"><img class="cover" src="covers/magic-emperor.webp" alt="" loading="lazy"><div class="meta"><h2><span class="name">Magic Emperor</span><span class="badge late">1 en retard</span></h2><p class="nums">Dernier : <b>953</b> · Lu : <b>952</b> · 99%</p><div class="bar"><i class="late" style="width:99%"></i></div><a class="link" href="https://demonicscans.org/chaptered.php?manga=19&chapter=953" target="_blank" rel="noopener">Dernier chapitre · 953 ↗</a></div></div><div class="chips"><a href="https://demonicscans.org/chaptered.php?manga=19&chapter=953" target="_blank" rel="noopener">953</a></div></section><section class="card"><div class="top"><img class="cover" src="covers/murim-login.webp" alt="" loading="lazy"><div class="meta"><h2><span class="name">Murim Login</span><span class="badge ok">✔️ à jour</span></h2><p class="nums">Dernier : <b>258</b> · Lu : <b>258</b> · 100%</p><div class="bar"><i style="width:100%"></i></div><a class="link" href="https://demonicscans.org/chaptered.php?manga=129&chapter=258" target="_blank" rel="noopener">Dernier chapitre · 258 ↗</a></div></div></section><section class="card"><div class="top"><img class="cover" src="covers/nano-machine.webp" alt="" loading="lazy"><div class="meta"><h2><span class="name">Nano Machine</span><span class="badge ok">✔️ à jour</span></h2><p class="nums">Dernier : <b>337</b> · Lu : <b>337</b> · 100%</p><div class="bar"><i style="width:100%"></i></div><a class="link" href="https://demonicscans.org/chaptered.php?manga=179&chapter=337" target="_blank" rel="noopener">Dernier chapitre · 337 ↗</a></div></div></section><section class="card"><div class="top"><img class="cover" src="covers/overgeared.jpg" alt="" loading="lazy"><div class="meta"><h2><span class="name">Overgeared</span><span class="badge ok">✔️ à jour</span></h2><p class="nums">Dernier : <b>353</b> · Lu : <b>353</b> · 100%</p><div class="bar"><i style="width:100%"></i></div><a class="link" href="https://demonicscans.org/chaptered.php?manga=59&chapter=353" target="_blank" rel="noopener">Dernier chapitre · 353 ↗</a></div></div></section>
+<div class="table">
+<section class="card"><a class="shot" href="https://demonicscans.org/chaptered.php?manga=9275&chapter=432" target="_blank" rel="noopener" aria-label="Eleceed — dernier chapitre 432"><img src="covers/eleceed.webp" alt="" loading="lazy"><span class="tag ok">✔️</span><span class="name">Eleceed</span></a><div class="unread ok">✔️ à jour</div></section><section class="card"><a class="shot" href="https://demonicscans.org/chaptered.php?manga=19&chapter=953" target="_blank" rel="noopener" aria-label="Magic Emperor — dernier chapitre 953"><img src="covers/magic-emperor.webp" alt="" loading="lazy"><span class="tag late">1</span><span class="name">Magic Emperor</span></a><div class="unread" title="1 non lu(s)"><a href="https://demonicscans.org/chaptered.php?manga=19&chapter=953" target="_blank" rel="noopener">953</a></div></section><section class="card"><a class="shot" href="https://demonicscans.org/chaptered.php?manga=129&chapter=258" target="_blank" rel="noopener" aria-label="Murim Login — dernier chapitre 258"><img src="covers/murim-login.webp" alt="" loading="lazy"><span class="tag ok">✔️</span><span class="name">Murim Login</span></a><div class="unread ok">✔️ à jour</div></section><section class="card"><a class="shot" href="https://demonicscans.org/chaptered.php?manga=179&chapter=337" target="_blank" rel="noopener" aria-label="Nano Machine — dernier chapitre 337"><img src="covers/nano-machine.webp" alt="" loading="lazy"><span class="tag ok">✔️</span><span class="name">Nano Machine</span></a><div class="unread ok">✔️ à jour</div></section><section class="card"><a class="shot" href="https://demonicscans.org/chaptered.php?manga=59&chapter=353" target="_blank" rel="noopener" aria-label="Overgeared — dernier chapitre 353"><img src="covers/overgeared.jpg" alt="" loading="lazy"><span class="tag ok">✔️</span><span class="name">Overgeared</span></a><div class="unread ok">✔️ à jour</div></section>
+</div>
 <footer>
 Page générée automatiquement par Hermes · <a href="https://bryssylar.github.io/mangas/">bryssylar.github.io/mangas/</a><br>
 Chapitres sur <a href="https://demonicscans.org" target="_blank" rel="noopener">demonicscans.org</a>
